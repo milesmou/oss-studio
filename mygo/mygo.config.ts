@@ -17,7 +17,7 @@ export default defineConfig({
 
   updates: {
     publicKey: "wWTfrMM05eAYtnNjtTbb5D+kK7d8kdUzjEmc84kbx28=",
-    github: "milesmou/OSS-Studio",
+    github: "milesmou/oss-studio",
   },
 
   macos: process.env.MYGO_MACOS_SIGN_COMMAND

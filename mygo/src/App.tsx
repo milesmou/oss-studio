@@ -1162,9 +1162,10 @@ export default function App() {
       setUpdateInfo(info);
       if (info.hasUpdate) {
         setUpdateStatusText(`发现新版本 v${info.latestVersion}`);
-        if (!silent) {
-          setUpdateError(null);
-          setUpdateOpen(true);
+        setUpdateError(null);
+        setUpdateOpen(true);
+        if (silent) {
+          showToast(`发现新版本 v${info.latestVersion}`, "info");
         }
       } else {
         setUpdateStatusText(`当前已是最新版本（v${info.currentVersion}）`);
