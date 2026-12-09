@@ -48,13 +48,7 @@ OSS Studio 是一款面向阿里云 OSS 的桌面客户端（支持 Windows x64 
 
 ## 开发
 
-在根目录直接启动调试运行：
-
-```powershell
-.\run.cmd
-```
-
-也可以手动进入 `mygo` 目录：
+进入 `mygo` 目录运行：
 
 ```powershell
 cd .\mygo
@@ -79,26 +73,14 @@ go test ./...
 
 ## 发布
 
-本地发布 Windows x64 单文件到 `release\OSS-Studio.exe`：
-
-```powershell
-.\publish.cmd
-```
-
-跨平台打包（在 Linux/Windows 上均可直接交叉构建 Windows x64 与 macOS arm64）：
+跨平台打包（在 Linux/Windows 上均可直接交叉构建 Windows x64 与 macOS arm64，跳过 Windows 安装包）：
 
 ```powershell
 cd .\mygo
-npm run build -- -platform "windows/amd64,darwin/arm64"
+npm run build -- -platform "windows/amd64,darwin/arm64" -skip-installer
 ```
 
-GitHub Actions 发布工作流位于 `.github/workflows/release.yml`：在仓库 Secrets 中配置 `MYGO_UPDATER_PRIVATE_KEY` 后，推送 `v*` 标签即可在纯 Ubuntu 环境下自动完成 Windows x64 与 macOS arm64 签名构建并上传至 GitHub Draft Release。
-
-当前版本发布结果：
-
-```text
-release\OSS-Studio.exe
-```
+GitHub Actions 发布工作流位于 `.github/workflows/release.yml`：在仓库 Secrets 中配置 `MYGO_UPDATER_PRIVATE_KEY` 后，推送 `v*` 标签即可在纯 Ubuntu 环境下自动完成 Windows x64（`.zip` 与自动更新包）与 macOS arm64 签名构建并上传至 GitHub Draft Release。
 
 ## 目录
 

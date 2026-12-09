@@ -7,9 +7,8 @@
 - 当前唯一实现位于 `mygo/`，技术栈为 MyGo（`github.com/egoist/mygo`）、纯 Go（无 CGO）、React 19、TypeScript、Vite。
 - 早期 .NET / MewUI 与 Tauri / Rust 源码、项目文件和构建脚本已删除；不要重新引入 `.csproj` 或 `tauri/` 实现。
 - 当前版本发布产物位于 `release\OSS-Studio.exe`。
-- 根目录 `run.cmd` 用于调试运行，`publish.cmd` 用于发布并复制到 `release\`。
 - `mygo\node_modules\`、`mygo\dist\` 和 `mygo\build\` 为生成内容，不直接编辑。
-- `.github/workflows/release.yml` 使用纯 `ubuntu-latest` 交叉打包 Windows x64 与 macOS arm64，并配合 `MYGO_UPDATER_PRIVATE_KEY` 生成 MyGo 原生签名更新清单。
+- `.github/workflows/release.yml` 使用纯 `ubuntu-latest` 交叉打包 Windows x64（跳过 NSIS 安装包，打包为 `.zip`）与 macOS arm64，并配合 `MYGO_UPDATER_PRIVATE_KEY` 生成 MyGo 原生签名更新清单。
 
 ## 开发与验证
 
@@ -28,13 +27,13 @@ go test ./...
 npm run generate
 ```
 
-涉及可执行文件、MyGo 配置、Go 代码或发布脚本的改动，还必须执行：
+涉及可执行文件、MyGo 配置或 Go 代码的改动，还应在 `mygo/` 目录验证打包：
 
 ```powershell
-.\publish.cmd
+npm run build -- -platform windows/amd64 -skip-installer
 ```
 
-发布结果必须位于 `release\OSS-Studio.exe`。该程序依赖 Microsoft Edge WebView2 Runtime，不是 .NET NativeAOT 单文件。
+该程序依赖 Microsoft Edge WebView2 Runtime，不是 .NET NativeAOT 单文件。
 
 提交前执行：
 

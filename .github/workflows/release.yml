@@ -48,11 +48,6 @@ jobs:
       - name: Run Go tests
         run: go test ./...
 
-      - name: Install NSIS (for Windows installer)
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y nsis
-
       - name: Install rcodesign (for macOS arm64 ad-hoc signing on Linux)
         run: |
           version="0.29.0"
@@ -79,12 +74,14 @@ jobs:
           MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
           MYGO_MACOS_SIGN_COMMAND: "rcodesign sign %1"
         run: |
-          npm run build -- -platform "windows/amd64,darwin/arm64" -upload
+          npm run build -- -platform "windows/amd64,darwin/arm64" -skip-installer -upload
 
-      - name: Upload portable Windows executable
+      - name: Package and upload Windows zip
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp "build/windows-amd64/OSS Studio.exe" "build/windows-amd64/OSS-Studio.exe"
-          gh release upload "$RELEASE_TAG" "build/windows-amd64/OSS-Studio.exe" \
+          pkg_ver="$(node -p "require('./package.json').version")"
+          zip_name="oss-studio-${pkg_ver}-windows-amd64.zip"
+          (cd "build/windows-amd64" && zip -q "$zip_name" "OSS Studio.exe")
+          gh release upload "$RELEASE_TAG" "build/windows-amd64/${zip_name}" \
             --repo "$GITHUB_REPOSITORY" --clobber
