@@ -2,7 +2,7 @@
 
 OSS Studio 是一款面向阿里云 OSS 的桌面客户端（支持 Windows x64 与 macOS arm64），当前唯一实现基于 **MyGo**、Go（纯 Go，无 CGO）、React 19、TypeScript 和 Vite。
 
-> 早期 .NET / MewUI 与 Tauri 版本已从仓库移除。`release/OSS-Studio-Old.exe` 是保留的最后一个旧版单文件，仅用于回退，不再维护，也不提供源码构建。
+> 早期 .NET / MewUI 与 Tauri 版本已从仓库移除。
 
 应用按资源桶管理连接，不额外引入账号分组；同一窗口可通过多个标签页浏览不同资源桶。
 
@@ -26,7 +26,7 @@ OSS Studio 是一款面向阿里云 OSS 的桌面客户端（支持 Windows x64 
 ### 界面与更新
 
 - 浅色、深色和跟随系统三种主题。
-- 深海青配色与独立品牌图标。
+- 夜空靛紫配色与独立品牌图标。
 - 对象列表虚拟化，支持大量对象浏览。
 - 禁用 WebView 浏览器右键菜单；资源桶、对象和书签使用应用内原生菜单。
 - 内置 MyGo 原生签名自动更新，支持检查 GitHub Release、增量更新（bsdiff）与重启应用。
@@ -100,12 +100,6 @@ GitHub Actions 发布工作流位于 `.github/workflows/release.yml`：在仓库
 release\OSS-Studio.exe
 ```
 
-旧版回退文件：
-
-```text
-release\OSS-Studio-Old.exe
-```
-
 ## 目录
 
 ```text
@@ -118,7 +112,7 @@ mygo/internal/storage/         工作区配置与系统凭据存储
 mygo/internal/updater/         MyGo 原生签名自动更新封装
 mygo/src/                      React 界面、样式与生成的 MyGo TypeScript 客户端
 .github/workflows/release.yml  Windows x64 + macOS arm64 自动打包发布工作流
-release/                       当前发布程序与旧版回退文件
+release/                       当前发布程序
 ```
 
 ## 当前限制

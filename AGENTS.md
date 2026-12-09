@@ -6,7 +6,6 @@
 
 - 当前唯一实现位于 `mygo/`，技术栈为 MyGo（`github.com/egoist/mygo`）、纯 Go（无 CGO）、React 19、TypeScript、Vite。
 - 早期 .NET / MewUI 与 Tauri / Rust 源码、项目文件和构建脚本已删除；不要重新引入 `.csproj` 或 `tauri/` 实现。
-- `release/OSS-Studio-Old.exe` 是保留的旧版单文件回退产物，禁止删除、覆盖或改名为当前版本。
 - 当前版本发布产物位于 `release\OSS-Studio.exe`。
 - 根目录 `run.cmd` 用于调试运行，`publish.cmd` 用于发布并复制到 `release\`。
 - `mygo\node_modules\`、`mygo\dist\` 和 `mygo\build\` 为生成内容，不直接编辑。
@@ -79,7 +78,7 @@ git diff -w --check
 - 除非用户明确要求，否则不要提交或推送。
 - 用户所说的“提交 git”表示：使用工程本地仓库的 `git` 命令完成检查、暂存、提交，并自动推送到当前远程分支。
 - 默认流程为：`git status`、`git diff -w`、必要验证、`git add -A`、`git commit`、`git push origin <当前分支>`，推送后再次检查分支同步状态。
-- 除非用户明确要求排除，“提交 git”包含当前 `release\OSS-Studio.exe` 与旧版 `release\OSS-Studio-Old.exe`。
+- 除非用户明确要求排除，“提交 git”包含当前 `release\OSS-Studio.exe`。
 - 提交前必须执行凭据泄漏检查。
 - 禁止使用 `git reset --hard`、强制检出或其他会丢失用户修改的命令。
 - 提交信息应简洁说明用户可见结果。

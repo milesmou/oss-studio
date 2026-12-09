@@ -2,62 +2,62 @@
   font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif;
   font-size: 13px;
   color-scheme: light;
-  --window: #eaf1ed;
-  --surface: #fafbf8;
-  --sidebar: #dfece6;
-  --header: #f0f6f2;
-  --panel: #eef4f0;
-  --border: #d2dfd8;
-  --divider: #e1e9e4;
-  --list: #fcfdfa;
-  --hover: #e9f3ee;
-  --selected: #d3eee6;
-  --text: #172b28;
-  --muted: #687b77;
-  --teal: #0f8f85;
-  --teal-bright: #43d4c0;
-  --amber: #c5893e;
-  --blue: #426d9d;
-  --purple: #715d91;
-  --coral: #c3665c;
-  --nav: #d7e6df;
-  --nav-2: #eaf3ee;
-  --nav-end: #f3f8f5;
-  --nav-text: #17342f;
-  --nav-muted: #667c77;
-  --nav-border: #c4d7ce;
-  --on-accent: #06201d;
-  --shadow: 0 18px 54px rgb(5 26 28 / 25%);
+  --window: #f3f3f8;
+  --surface: #ffffff;
+  --sidebar: #f5f5fb;
+  --header: #f8f8fd;
+  --panel: #efeff8;
+  --border: #dcdce9;
+  --divider: #e8e8f2;
+  --list: #ffffff;
+  --hover: #f3f3fb;
+  --selected: #e6e5ff;
+  --text: #18182a;
+  --muted: #686a84;
+  --teal: #4f46e5;
+  --teal-bright: #6366f1;
+  --amber: #c27d24;
+  --blue: #3b76cc;
+  --purple: #7e4bc4;
+  --coral: #d6495c;
+  --nav: #ededf7;
+  --nav-2: #f5f5fc;
+  --nav-end: #fafaff;
+  --nav-text: #18182a;
+  --nav-muted: #686a84;
+  --nav-border: #d9d9ea;
+  --on-accent: #ffffff;
+  --shadow: 0 18px 54px rgb(18 18 42 / 18%);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --window: #091416;
-  --surface: #101e20;
-  --sidebar: #081719;
-  --header: #0d2124;
-  --panel: #16272a;
-  --border: #2a4346;
-  --divider: #203639;
-  --list: #0d1a1c;
-  --hover: #172e30;
-  --selected: #1c3c3b;
-  --text: #e8f3f0;
-  --muted: #92a9a5;
-  --teal: #48d4c2;
-  --teal-bright: #7cf1dd;
-  --amber: #e5b36b;
-  --blue: #84a8d0;
-  --purple: #b7a0d6;
-  --coral: #df9187;
-  --nav: #061214;
-  --nav-2: #0b2427;
-  --nav-end: #164448;
-  --nav-text: #eaf7f3;
-  --nav-muted: #89a29e;
-  --nav-border: #1e3a3d;
-  --on-accent: #061a18;
-  --shadow: 0 18px 58px rgb(0 0 0 / 48%);
+  --window: #0f0f15;
+  --surface: #151621;
+  --sidebar: #11121b;
+  --header: #141520;
+  --panel: #1c1e2e;
+  --border: #2d3048;
+  --divider: #222538;
+  --list: #13141e;
+  --hover: #1d2033;
+  --selected: #26284d;
+  --text: #f0f0fa;
+  --muted: #9396b5;
+  --teal: #7c7cff;
+  --teal-bright: #a5a6ff;
+  --amber: #e6b05c;
+  --blue: #73b0f5;
+  --purple: #c084fc;
+  --coral: #f27480;
+  --nav: #0d0d14;
+  --nav-2: #161729;
+  --nav-end: #222146;
+  --nav-text: #f3f3fc;
+  --nav-muted: #9396b5;
+  --nav-border: #2a2c47;
+  --on-accent: #ffffff;
+  --shadow: 0 18px 58px rgb(0 0 0 / 52%);
 }
 
 * {
@@ -177,7 +177,7 @@ textarea {
   padding: 0 16px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 74% -80%, rgb(67 212 192 / 18%), transparent 47%),
+    radial-gradient(circle at 74% -80%, color-mix(in srgb, var(--teal-bright) 18%, transparent), transparent 47%),
     linear-gradient(112deg, var(--nav) 0%, var(--nav-2) 68%, var(--nav-end) 100%);
   border-bottom: 1px solid var(--nav-border);
   color: var(--nav-text);
@@ -246,12 +246,12 @@ textarea {
 }
 
 .topbar .button.ghost:hover {
-  border-color: rgb(108 230 209 / 32%);
-  background: rgb(92 219 198 / 12%);
+  border-color: color-mix(in srgb, var(--teal-bright) 36%, transparent);
+  background: color-mix(in srgb, var(--teal) 14%, transparent);
 }
 
 .topbar .button.ghost:active {
-  background: rgb(92 219 198 / 20%);
+  background: color-mix(in srgb, var(--teal) 22%, transparent);
 }
 
 .app-body {
@@ -267,7 +267,7 @@ textarea {
   padding: 12px;
   gap: 12px;
   background:
-    radial-gradient(circle at 18% 8%, rgb(59 205 184 / 9%), transparent 38%),
+    radial-gradient(circle at 18% 8%, color-mix(in srgb, var(--teal) 9%, transparent), transparent 38%),
     linear-gradient(180deg, var(--sidebar), var(--nav));
   border-right: 1px solid var(--nav-border);
   color: var(--nav-text);
@@ -322,16 +322,16 @@ textarea {
 }
 
 .bucket-row:active {
-  background: rgb(74 216 194 / 17%);
+  background: color-mix(in srgb, var(--teal) 16%, transparent);
 }
 
 .bucket-row.active {
   background:
-    linear-gradient(90deg, rgb(67 212 192 / 17%), rgb(67 212 192 / 5%)),
+    linear-gradient(90deg, color-mix(in srgb, var(--teal) 18%, transparent), color-mix(in srgb, var(--teal) 6%, transparent)),
     color-mix(in srgb, var(--nav-text) 3%, transparent);
   box-shadow:
     inset 3px 0 0 var(--teal-bright),
-    0 0 22px rgb(55 201 181 / 6%);
+    0 0 22px color-mix(in srgb, var(--teal) 8%, transparent);
 }
 
 .bucket-icon {
@@ -424,7 +424,7 @@ textarea {
 }
 
 .bookmark-row:active {
-  background: rgb(74 216 194 / 16%);
+  background: color-mix(in srgb, var(--teal) 16%, transparent);
 }
 
 .bookmark-row svg {
@@ -450,7 +450,7 @@ textarea {
 }
 
 .sidebar .icon-button:active {
-  background: rgb(74 216 194 / 16%);
+  background: color-mix(in srgb, var(--teal) 16%, transparent);
 }
 
 .workspace {
@@ -974,9 +974,9 @@ input[type="checkbox"] {
 
 .button.accent,
 .button.teal {
-  border-color: color-mix(in srgb, var(--teal) 72%, #0a5c55);
+  border-color: color-mix(in srgb, var(--teal) 76%, #262270);
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--teal-bright) 86%, #ffffff), var(--teal));
+    linear-gradient(180deg, color-mix(in srgb, var(--teal-bright) 88%, #ffffff), var(--teal));
   color: var(--on-accent);
   font-weight: 600;
   box-shadow:
@@ -1140,8 +1140,8 @@ input[type="checkbox"] {
   place-items: center;
   padding: 24px;
   background:
-    radial-gradient(circle at 50% 35%, rgb(60 192 173 / 10%), transparent 34%),
-    rgb(3 15 17 / 58%);
+    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--teal) 10%, transparent), transparent 34%),
+    rgb(8 8 18 / 60%);
   backdrop-filter: blur(3px);
   animation: fade-in 110ms ease-out;
 }

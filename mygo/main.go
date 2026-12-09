@@ -39,10 +39,10 @@ func main() {
 
 		dark := source == mygo.ThemeDark || (source == mygo.ThemeSystem && mygo.Theme.IsDark())
 		theme := "light"
-		bgColor := "#eaf1ed"
+		bgColor := "#f3f3f8"
 		if dark {
 			theme = "dark"
-			bgColor = "#091416"
+			bgColor = "#0f0f15"
 		}
 
 		startupScript := fmt.Sprintf(`(() => {
