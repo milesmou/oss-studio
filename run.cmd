@@ -1,18 +1,18 @@
 @echo off
 setlocal
 
-cd /d "%~dp0tauri"
+cd /d "%~dp0mygo"
 
 where npm >nul 2>nul
 if errorlevel 1 (
-    echo [OSS Studio] Node.js was not found. Please install Node.js 20.19+ or 22.12+.
+    echo [OSS Studio] Node.js was not found. Please install Node.js 22.6+.
     pause
     exit /b 1
 )
 
-where cargo >nul 2>nul
+where go >nul 2>nul
 if errorlevel 1 (
-    echo [OSS Studio] Rust was not found. Please install the Rust MSVC toolchain.
+    echo [OSS Studio] Go was not found in PATH. Please install Go 1.27+ or add it to PATH.
     pause
     exit /b 1
 )
@@ -27,8 +27,8 @@ if not exist "node_modules" (
     )
 )
 
-echo [OSS Studio] Starting Tauri development build...
-call npm run tauri -- dev
+echo [OSS Studio] Starting MyGo development build...
+call npm run dev
 if errorlevel 1 (
     echo.
     echo [OSS Studio] Development build failed. Review the error message above.

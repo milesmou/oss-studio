@@ -1,0 +1,29 @@
+{
+  "name": "oss-studio-mygo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "mygo dev",
+    "dev:web": "vite",
+    "build": "mygo build",
+    "build:web": "tsc && vite build",
+    "generate": "mygo generate",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "^3.13.12",
+    "lucide-react": "^0.468.0",
+    "mygo-runtime": "1.0.0-beta.9",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "mygo-cli": "1.0.0-beta.9",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.3"
+  }
+}

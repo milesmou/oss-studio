@@ -1,0 +1,90 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Release (Windows x64 + macOS arm64)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mygo
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: mygo/go.mod
+          cache-dependency-path: mygo/go.sum
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: mygo/package-lock.json
+
+      - name: Verify tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          pkg_ver="$(node -p "require('./package.json').version")"
+          tag_ver="${GITHUB_REF_NAME#v}"
+          if [ "$pkg_ver" != "$tag_ver" ]; then
+            echo "::error::Tag v$tag_ver does not match mygo/package.json version $pkg_ver"
+            exit 1
+          fi
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run Go tests
+        run: go test ./...
+
+      - name: Install NSIS (for Windows installer)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nsis
+
+      - name: Install rcodesign (for macOS arm64 ad-hoc signing on Linux)
+        run: |
+          version="0.29.0"
+          url="https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F${version}/apple-codesign-${version}-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSL "$url" | tar -xz -C /tmp
+          sudo install -m 0755 "/tmp/apple-codesign-${version}-x86_64-unknown-linux-musl/rcodesign" /usr/local/bin/rcodesign
+          rcodesign --version
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pkg_ver="$(node -p "require('./package.json').version")"
+          tag="v${pkg_ver}"
+          echo "RELEASE_TAG=${tag}" >> "$GITHUB_ENV"
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
+              --draft --title "OSS Studio ${tag}" --generate-notes
+          fi
+
+      - name: Build Windows x64 and macOS arm64 and upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
+          MYGO_MACOS_SIGN_COMMAND: "rcodesign sign %1"
+        run: |
+          npm run build -- -platform "windows/amd64,darwin/arm64" -upload
+
+      - name: Upload portable Windows executable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp "build/windows-amd64/OSS Studio.exe" "build/windows-amd64/OSS-Studio.exe"
+          gh release upload "$RELEASE_TAG" "build/windows-amd64/OSS-Studio.exe" \
+            --repo "$GITHUB_REPOSITORY" --clobber

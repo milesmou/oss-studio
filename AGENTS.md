@@ -4,29 +4,32 @@
 
 ## 项目结构
 
-- 当前唯一实现位于 `tauri/`，技术栈为 Tauri 2、Rust、React 19、TypeScript、Vite。
-- 早期 .NET / MewUI 源码、项目文件和构建脚本已删除；不要重新引入 .NET 实现或 `.csproj`。
+- 当前唯一实现位于 `mygo/`，技术栈为 MyGo（`github.com/egoist/mygo`）、纯 Go（无 CGO）、React 19、TypeScript、Vite。
+- 早期 .NET / MewUI 与 Tauri / Rust 源码、项目文件和构建脚本已删除；不要重新引入 `.csproj` 或 `tauri/` 实现。
 - `release/OSS-Studio-Old.exe` 是保留的旧版单文件回退产物，禁止删除、覆盖或改名为当前版本。
 - 当前版本发布产物位于 `release\OSS-Studio.exe`。
 - 根目录 `run.cmd` 用于调试运行，`publish.cmd` 用于发布并复制到 `release\`。
-- `tauri\node_modules\`、`tauri\dist\` 和 `tauri\src-tauri\target\` 为生成内容，不直接编辑。
-- `release\OSS-Studio.exe` 为当前发布产物，`release\OSS-Studio-Old.exe` 为旧版回退产物。
+- `mygo\node_modules\`、`mygo\dist\` 和 `mygo\build\` 为生成内容，不直接编辑。
+- `.github/workflows/release.yml` 使用纯 `ubuntu-latest` 交叉打包 Windows x64 与 macOS arm64，并配合 `MYGO_UPDATER_PRIVATE_KEY` 生成 MyGo 原生签名更新清单。
 
 ## 开发与验证
 
-前端和 Rust 代码改动必须在 `tauri/` 目录执行：
+前端和 Go 代码改动必须在 `mygo/` 目录执行（需确保 Go 1.27+ 在 `PATH` 中）：
 
 ```powershell
-npm run build
+npm run build:web
+gofmt -l .
+go vet ./...
+go test ./...
 ```
+
+修改 `service.go` 或绑定事件签名后，必须重新生成 TypeScript 客户端：
 
 ```powershell
-cd .\src-tauri
-cargo fmt -- --check
-cargo test
+npm run generate
 ```
 
-涉及可执行文件、Tauri 配置、Rust 代码或发布脚本的改动，还必须执行：
+涉及可执行文件、MyGo 配置、Go 代码或发布脚本的改动，还必须执行：
 
 ```powershell
 .\publish.cmd
@@ -44,12 +47,12 @@ git diff -w --check
 
 ## OSS 与网络
 
-- AccessKeyId 和 AccessKeySecret 只能写入 Windows 凭据管理器，禁止写入工作区 JSON、日志、截图、测试数据或仓库文件。
-- 禁止输出、提交或硬编码真实凭据。
+- Windows 上 AccessKeyId 和 AccessKeySecret 只能写入 Windows 凭据管理器（`OSS-Studio/<bucket_id>`），macOS 上只能写入系统钥匙串；禁止写入工作区 JSON、日志、截图、测试数据或仓库文件。
+- 禁止输出、提交或硬编码真实凭据或 `mygo-update.key` 更新私钥。
 - 删除资源桶配置只删除本地配置与凭据，不删除 OSS Bucket。
-- 删除 OSS 对象前必须保留用户确认流程；目录删除按对象前缀递归处理。
+- 删除 OSS 对象前必须保留用户确认流程；目录删除按对象前缀递归批量并发处理。
 - 预设 OSS 路径为空表示 Bucket 顶层；非空路径统一规范为以 `/` 结尾。
-- OSS 请求必须保留 Windows 系统代理支持，不要移除 `reqwest` 的 `system-proxy` 特性。
+- OSS 请求必须保留系统代理支持，不要移除 `github.com/egoist/mygo/netproxy` 的 `netproxy.Transport()`。
 - 网络异常提示不得包含完整请求 URL、查询参数、签名或凭据；应保留端点主机、错误码和可读原因。
 - 网络错误应支持自动重试，并允许用户通过刷新重新发起请求。
 
