@@ -8,6 +8,13 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RCODESIGN_VERSION: "0.29.0"
+
 jobs:
   release:
     name: Build & Release (Windows x64 + macOS arm64)
@@ -17,30 +24,36 @@ jobs:
         working-directory: mygo
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version-file: mygo/go.mod
           cache-dependency-path: mygo/go.sum
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "npm"
           cache-dependency-path: mygo/package-lock.json
 
-      - name: Verify tag matches package.json version
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Resolve version and verify tag
         run: |
           pkg_ver="$(node -p "require('./package.json').version")"
-          tag_ver="${GITHUB_REF_NAME#v}"
-          if [ "$pkg_ver" != "$tag_ver" ]; then
-            echo "::error::Tag v$tag_ver does not match mygo/package.json version $pkg_ver"
-            exit 1
+          tag="v${pkg_ver}"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            tag_ver="${GITHUB_REF_NAME#v}"
+            if [ "$pkg_ver" != "$tag_ver" ]; then
+              echo "::error::Tag v$tag_ver does not match mygo/package.json version $pkg_ver"
+              exit 1
+            fi
           fi
+          {
+            echo "APP_VERSION=${pkg_ver}"
+            echo "RELEASE_TAG=${tag}"
+          } >> "$GITHUB_ENV"
 
       - name: Install frontend dependencies
         run: npm ci
@@ -48,40 +61,74 @@ jobs:
       - name: Run Go tests
         run: go test ./...
 
+      - name: Cache rcodesign
+        id: cache-rcodesign
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/bin/rcodesign
+          key: rcodesign-${{ runner.os }}-${{ runner.arch }}-${{ env.RCODESIGN_VERSION }}
+
       - name: Install rcodesign (for macOS arm64 ad-hoc signing on Linux)
         run: |
-          version="0.29.0"
-          url="https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F${version}/apple-codesign-${version}-x86_64-unknown-linux-musl.tar.gz"
-          curl -fsSL "$url" | tar -xz -C /tmp
-          sudo install -m 0755 "/tmp/apple-codesign-${version}-x86_64-unknown-linux-musl/rcodesign" /usr/local/bin/rcodesign
-          rcodesign --version
+          install_dir="$HOME/.local/bin"
+          mkdir -p "$install_dir"
+          if [ ! -x "$install_dir/rcodesign" ]; then
+            ver="${RCODESIGN_VERSION}"
+            asset="apple-codesign-${ver}-x86_64-unknown-linux-musl.tar.gz"
+            base_url="https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F${ver}"
+            tmp_dir="$(mktemp -d)"
+            trap 'rm -rf "$tmp_dir"' EXIT
+
+            curl -fsSL "${base_url}/${asset}" -o "${tmp_dir}/${asset}"
+            curl -fsSL "${base_url}/${asset}.sha256" -o "${tmp_dir}/${asset}.sha256"
+            expected_sha="$(awk '{print $1}' "${tmp_dir}/${asset}.sha256")"
+            echo "${expected_sha}  ${tmp_dir}/${asset}" | sha256sum -c -
+
+            tar -xzf "${tmp_dir}/${asset}" -C "$tmp_dir"
+            install -m 0755 "${tmp_dir}/apple-codesign-${ver}-x86_64-unknown-linux-musl/rcodesign" "$install_dir/rcodesign"
+          fi
+          echo "$install_dir" >> "$GITHUB_PATH"
+          "$install_dir/rcodesign" --version
+
+      - name: Prepare macOS ad-hoc signing script
+        run: |
+          sign_script="${RUNNER_TEMP}/sign-macos-adhoc.sh"
+          cat <<'EOF' > "$sign_script"
+          #!/usr/bin/env bash
+          set -euo pipefail
+
+          app_path="$1"
+          rcodesign sign "$app_path"
+
+          if [ ! -f "$app_path/Contents/_CodeSignature/CodeResources" ]; then
+            echo "::error::Missing CodeResources after rcodesign ad-hoc signing: $app_path"
+            exit 1
+          fi
+
+          sig_info="$(rcodesign print-signature-info "$app_path")"
+          if ! grep -q 'com.ossstudio.desktop' <<< "$sig_info" || ! grep -qi 'adhoc' <<< "$sig_info"; then
+            echo "::error::Unexpected macOS ad-hoc signature metadata for $app_path"
+            echo "$sig_info"
+            exit 1
+          fi
+
+          echo "Verified ad-hoc signature for $app_path"
+          EOF
+          chmod +x "$sign_script"
+          echo "MYGO_MACOS_SIGN_COMMAND=${sign_script} %1" >> "$GITHUB_ENV"
 
       - name: Create draft release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          pkg_ver="$(node -p "require('./package.json').version")"
-          tag="v${pkg_ver}"
-          echo "RELEASE_TAG=${tag}" >> "$GITHUB_ENV"
-          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
-              --draft --title "OSS Studio ${tag}" --generate-notes
+          if ! gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --draft --title "OSS Studio ${RELEASE_TAG}" --generate-notes
           fi
 
       - name: Build Windows x64 and macOS arm64 and upload
         env:
           GH_TOKEN: ${{ github.token }}
           MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
-          MYGO_MACOS_SIGN_COMMAND: "rcodesign sign %1"
         run: |
           npm run build -- -platform "windows/amd64,darwin/arm64" -skip-installer -upload
-
-      - name: Package and upload Windows zip
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          pkg_ver="$(node -p "require('./package.json').version")"
-          zip_name="oss-studio-${pkg_ver}-windows-amd64.zip"
-          (cd "build/windows-amd64" && zip -q "$zip_name" "OSS Studio.exe")
-          gh release upload "$RELEASE_TAG" "build/windows-amd64/${zip_name}" \
-            --repo "$GITHUB_REPOSITORY" --clobber

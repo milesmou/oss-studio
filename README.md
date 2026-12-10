@@ -80,7 +80,7 @@ cd .\mygo
 npm run build -- -platform "windows/amd64,darwin/arm64" -skip-installer
 ```
 
-GitHub Actions 发布工作流位于 `.github/workflows/release.yml`：在仓库 Secrets 中配置 `MYGO_UPDATER_PRIVATE_KEY` 后，推送 `v*` 标签即可在纯 Ubuntu 环境下自动完成 Windows x64（`.zip` 与自动更新包）与 macOS arm64 签名构建并上传至 GitHub Draft Release。
+GitHub Actions 发布工作流位于 `.github/workflows/release.yml`：在仓库 Secrets 中配置 `MYGO_UPDATER_PRIVATE_KEY` 后，推送 `v*` 标签即可在纯 Ubuntu 环境下自动完成 Windows x64 与 macOS arm64（`rcodesign` 临时签名）构建，输出 `.tar.gz` 压缩包与 MyGo 自动更新清单并上传至 GitHub Draft Release。
 
 ## 目录
 
