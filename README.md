@@ -94,7 +94,6 @@ mygo/internal/storage/         工作区配置与系统凭据存储
 mygo/internal/updater/         MyGo 原生签名自动更新封装
 mygo/src/                      React 界面、样式与生成的 MyGo TypeScript 客户端
 .github/workflows/release.yml  Windows x64 + macOS arm64 自动打包发布工作流
-release/                       当前发布程序
 ```
 
 ## 当前限制
