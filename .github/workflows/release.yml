@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  RCODESIGN_VERSION: "0.29.0"
+  APPLE_CODESIGN_VERSION: "0.29.0"
 
 jobs:
   release:
@@ -66,14 +66,14 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.local/bin/rcodesign
-          key: rcodesign-${{ runner.os }}-${{ runner.arch }}-${{ env.RCODESIGN_VERSION }}
+          key: rcodesign-${{ runner.os }}-${{ runner.arch }}-${{ env.APPLE_CODESIGN_VERSION }}
 
       - name: Install rcodesign (for macOS arm64 ad-hoc signing on Linux)
         run: |
           install_dir="$HOME/.local/bin"
           mkdir -p "$install_dir"
           if [ ! -x "$install_dir/rcodesign" ]; then
-            ver="${RCODESIGN_VERSION}"
+            ver="${APPLE_CODESIGN_VERSION}"
             asset="apple-codesign-${ver}-x86_64-unknown-linux-musl.tar.gz"
             base_url="https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F${ver}"
             tmp_dir="$(mktemp -d)"
