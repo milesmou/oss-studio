@@ -1376,7 +1376,7 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand">
-          <img src="/brand.svg" alt="" />
+          <img src="/brand.svg" alt="" draggable={false} />
           <span>OSS Studio</span>
         </div>
         <div className="topbar-actions">
@@ -1403,12 +1403,12 @@ export default function App() {
             {tasks.some((task) => task.IsRunning) && <span className="busy-dot" />}
           </button>
           <button
-            className="button ghost"
-            title="调整传输性能和主题"
+            className="button ghost settings-button"
+            aria-label="设置"
+            title="设置"
             onClick={() => setSettingsOpen(true)}
           >
-            <Settings size={15} />
-            设置
+            <Settings size={18} aria-hidden="true" />
           </button>
         </div>
       </header>

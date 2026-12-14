@@ -164,17 +164,20 @@ textarea {
 .app-shell {
   height: 100%;
   display: grid;
-  grid-template-rows: 54px minmax(0, 1fr);
+  grid-template-rows: max(54px, var(--mygo-titlebar-height, 0px)) minmax(0, 1fr);
   background: var(--window);
 }
 
 .topbar {
+  --app-region: drag;
+  user-select: none;
   position: relative;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
+  padding-left: calc(16px + var(--mygo-titlebar-inset-left, 0px));
+  padding-right: calc(16px + var(--mygo-titlebar-inset-right, 0px));
   overflow: hidden;
   background:
     radial-gradient(circle at 74% -80%, color-mix(in srgb, var(--teal-bright) 18%, transparent), transparent 47%),
@@ -236,6 +239,15 @@ textarea {
 .topbar-actions {
   position: relative;
   z-index: 1;
+}
+
+.topbar button {
+  --app-region: no-drag;
+}
+
+.topbar .settings-button {
+  width: 32px;
+  padding: 0;
 }
 
 .topbar .button.ghost {

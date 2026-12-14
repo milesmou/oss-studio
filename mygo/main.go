@@ -63,6 +63,8 @@ func main() {
 
 		mainWin = mygo.NewWindow(mygo.WindowOptions{
 			Title:           "OSS Studio",
+			TitleBarStyle:   mygo.TitleBarHiddenInset,
+			TitleBarHeight:  54,
 			URL:             "/",
 			Width:           1180,
 			Height:          760,
