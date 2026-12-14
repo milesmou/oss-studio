@@ -229,7 +229,7 @@ export default function App() {
   const [dragOver, setDragOver] = useState(false);
   const [transfersOpen, setTransfersOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [appVersion, setAppVersion] = useState("1.0.0");
+  const [appVersion, setAppVersion] = useState("1.0.1");
   const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
   const [updateOpen, setUpdateOpen] = useState(false);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
@@ -1162,10 +1162,9 @@ export default function App() {
       setUpdateInfo(info);
       if (info.hasUpdate) {
         setUpdateStatusText(`发现新版本 v${info.latestVersion}`);
-        setUpdateError(null);
-        setUpdateOpen(true);
-        if (silent) {
-          showToast(`发现新版本 v${info.latestVersion}`, "info");
+        if (!silent) {
+          setUpdateError(null);
+          setUpdateOpen(true);
         }
       } else {
         setUpdateStatusText(`当前已是最新版本（v${info.currentVersion}）`);

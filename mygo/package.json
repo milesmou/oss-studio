@@ -1,7 +1,7 @@
 {
   "name": "oss-studio-mygo",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "dev": "mygo dev",
@@ -12,6 +12,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/merge": "^6.13.0",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
     "@tanstack/react-virtual": "^3.13.12",
     "lucide-react": "^0.468.0",
     "mygo-runtime": "1.0.0-beta.9",

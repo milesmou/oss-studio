@@ -1595,20 +1595,104 @@ input[type="checkbox"] {
   display: flex;
 }
 
-.text-editor {
+.text-comparison {
   width: 100%;
-  height: 100%;
-  min-height: 460px;
-  resize: none;
-  padding: 14px;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--surface);
-  font-family: "Cascadia Mono", Consolas, "Microsoft YaHei UI", monospace;
-  font-size: 12.5px;
-  line-height: 1.6;
-  outline: none;
+  --removed: var(--coral);
+  --added: #158454;
+}
+
+:root[data-theme="dark"] .text-comparison {
+  --added: #50d59a;
+}
+
+.comparison-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--border);
+  background: var(--header);
+}
+
+.comparison-head > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+.comparison-head span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.comparison-head > div + div,
+.text-comparison .cm-mergeViewEditor + .cm-mergeViewEditor {
+  border-left: 1px solid var(--border);
+}
+
+.comparison-content {
+  min-height: 0;
+  min-width: 0;
+}
+
+.text-comparison .cm-mergeView {
+  height: 100%;
   user-select: text;
+}
+
+.text-comparison .cm-mergeViewEditors,
+.text-comparison .cm-editor {
+  min-height: 100%;
+}
+
+.text-comparison .cm-scroller {
+  font: 13px/1.65 "Cascadia Mono", Consolas, "Microsoft YaHei UI", monospace;
+}
+
+.text-comparison .cm-content {
+  caret-color: var(--text);
+  padding: 10px 0;
+}
+
+.text-comparison .cm-gutters {
+  background: var(--header);
+  border-color: var(--divider);
+  color: var(--muted);
+}
+
+.text-comparison .cm-editor.cm-focused {
+  outline: 1px solid var(--teal);
+  outline-offset: -1px;
+}
+
+.comparison-head > div:first-child svg { color: var(--removed); }
+.comparison-head > div:last-child svg { color: var(--added); }
+.text-comparison .cm-merge-a { --change: var(--removed); }
+.text-comparison .cm-merge-b { --change: var(--added); }
+
+.text-comparison .cm-editor .cm-changedLine {
+  background: color-mix(in srgb, var(--change) 12%, transparent);
+}
+
+.text-comparison .cm-mergeView .cm-editor .cm-changedText {
+  background: color-mix(in srgb, var(--change) 27%, transparent);
+  border-bottom: 1px solid var(--change);
+}
+
+.text-comparison .cm-mergeView .cm-editor .cm-changedLineGutter {
+  background: var(--change);
+}
+
+.preview-status strong {
+  color: var(--teal);
 }
 
 .preview-status {

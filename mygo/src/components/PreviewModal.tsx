@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Download, Link2, Minus, Plus, RotateCcw } from "lucide-react";
 import { api } from "../api";
 import type { BucketProfile, ObjectEntry, OssSettings } from "../types";
 import { imageMime, isImageFile, isTextFile } from "../data";
 import { Modal } from "./Modal";
 
+const TextComparison = lazy(() => import("./TextComparison"));
 const TEXT_LIMIT = 2 * 1024 * 1024;
 const IMAGE_LIMIT = 20 * 1024 * 1024;
 
@@ -30,7 +31,9 @@ export function PreviewModal({
   );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [text, setText] = useState("");
+  const editor = useRef<{ read: () => string }>(null);
+  const [changes, setChanges] = useState(0);
+  const [saving, setSaving] = useState(false);
   const [originalText, setOriginalText] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [imageSize, setImageSize] = useState("");
@@ -46,7 +49,7 @@ export function PreviewModal({
         if (kind === "text") {
           const value = await api.getTextObject(bucket, entry.Key, TEXT_LIMIT, settings);
           if (disposed) return;
-          setText(value);
+          setChanges(0);
           setOriginalText(value);
           setStatus("保存后将以 UTF-8 编码覆盖 OSS 上的原文件");
         } else if (kind === "image") {
@@ -80,18 +83,23 @@ export function PreviewModal({
     };
   }, [bucket, entry.Key, entry.Name, kind, settings]);
 
+  const statusText = !loading && !error && kind === "text" && !status
+    ? changes > 0 ? "有未保存的修改" : "已保存到 OSS"
+    : status;
+
   const save = async () => {
-    if (text === originalText) {
-      setStatus("文件内容未修改");
-      return;
-    }
+    if (!editor.current || saving || !changes) return;
+    const text = editor.current.read();
+    setSaving(true);
     setStatus("正在保存…");
     try {
       await api.putTextObject(bucket, entry.Key, text, settings);
       setOriginalText(text);
-      setStatus("已保存到 OSS");
+      setStatus("");
     } catch (reason) {
       setStatus(`保存失败：${String(reason)}`);
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -99,8 +107,8 @@ export function PreviewModal({
     <Modal
       title={`预览：${entry.Name}`}
       subtitle={`oss://${bucket.Name}/${entry.Key}`}
-      width={920}
-      height={680}
+      width={kind === "text" ? 1280 : 920}
+      height={kind === "text" ? 820 : 680}
       className="preview-modal"
       onClose={onClose}
       footer={
@@ -115,13 +123,17 @@ export function PreviewModal({
               获取地址
             </button>
           </div>
-          <span className="preview-status">{status}</span>
+          <span className="preview-status" title={statusText}>
+            {changes > 0 && <strong>{changes} 处改动 · </strong>}
+            {statusText}
+          </span>
           <div className="footer-actions">
             {kind === "text" && (
               <button
                 className="button accent"
                 onClick={() => void save()}
-                disabled={loading || !!error}
+                disabled={loading || !!error || saving || changes === 0}
+                title="以 UTF-8 编码覆盖 OSS 上的原文件"
               >
                 保存
               </button>
@@ -152,12 +164,9 @@ export function PreviewModal({
         )}
 
         {!loading && !error && kind === "text" && (
-          <textarea
-            className="text-editor"
-            value={text}
-            spellCheck={false}
-            onChange={(event) => setText(event.target.value)}
-          />
+          <Suspense fallback={<div className="empty-state">正在加载对比编辑器…</div>}>
+            <TextComparison ref={editor} original={originalText} onChanges={setChanges} />
+          </Suspense>
         )}
 
         {!loading && !error && kind === "image" && (

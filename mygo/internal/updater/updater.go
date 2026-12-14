@@ -24,7 +24,7 @@ const (
 	// GitHubRepo is the repository checked for OSS Studio releases.
 	GitHubRepo = "milesmou/oss-studio"
 	// FallbackVersion is used when running outside a packaged MyGo build.
-	FallbackVersion = "1.0.0"
+	FallbackVersion = "1.0.1"
 	// RouteTimeout is the per-route timeout when checking updates or connecting to download.
 	RouteTimeout = 3 * time.Second
 	// maxManifestBytes mirrors MyGo's 1 MiB manifest limit.
