@@ -1955,21 +1955,12 @@ input[type="checkbox"] {
   max-width: 420px;
   padding: 10px 15px;
   border: 1px solid color-mix(in srgb, var(--toast-ink) 10%, transparent);
-  border-left: 3px solid var(--accent);
   border-radius: 10px;
   background: var(--toast);
   color: var(--toast-ink);
   box-shadow: 0 14px 38px rgb(8 24 22 / 24%);
   line-height: 1.5;
   animation: toast-in 160ms ease-out;
-}
-
-.toast.success {
-  border-left-color: var(--success);
-}
-
-.toast.error {
-  border-left-color: var(--coral);
 }
 
 @keyframes toast-in {
