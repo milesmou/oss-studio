@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
     <linearGradient id="bg" x1="140" y1="90" x2="870" y2="950" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#27255C"/>
-      <stop offset="0.55" stop-color="#19183B"/>
-      <stop offset="1" stop-color="#101024"/>
+      <stop stop-color="#2B4148"/>
+      <stop offset="0.55" stop-color="#1B2E34"/>
+      <stop offset="1" stop-color="#121F24"/>
     </linearGradient>
     <linearGradient id="ring" x1="280" y1="230" x2="740" y2="790" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#C4B5FD"/>
-      <stop offset="0.52" stop-color="#818CF8"/>
-      <stop offset="1" stop-color="#4F46E5"/>
+      <stop stop-color="#B4DDE4"/>
+      <stop offset="0.52" stop-color="#5AA5B6"/>
+      <stop offset="1" stop-color="#33798D"/>
     </linearGradient>
     <linearGradient id="glass" x1="390" y1="400" x2="660" y2="640" gradientUnits="userSpaceOnUse">
       <stop stop-color="#FFFFFF" stop-opacity="0.98"/>
-      <stop offset="1" stop-color="#E0E7FF" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#E7F2F5" stop-opacity="0.9"/>
     </linearGradient>
     <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(770 238) rotate(130) scale(390)">
-      <stop stop-color="#818CF8" stop-opacity="0.28"/>
-      <stop offset="1" stop-color="#818CF8" stop-opacity="0"/>
+      <stop stop-color="#4FA7B8" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#4FA7B8" stop-opacity="0"/>
     </radialGradient>
     <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#070714" flood-opacity="0.46"/>
+      <feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#041D1B" flood-opacity="0.46"/>
     </filter>
   </defs>
   <rect x="42" y="42" width="940" height="940" rx="234" fill="url(#bg)" filter="url(#shadow)"/>
   <rect x="42" y="42" width="940" height="940" rx="234" fill="url(#glow)"/>
   <circle cx="512" cy="512" r="272" fill="none" stroke="url(#ring)" stroke-width="82"/>
   <rect x="410" y="404" width="204" height="48" rx="24" fill="url(#glass)"/>
-  <rect x="380" y="488" width="264" height="48" rx="24" fill="#A5B4FC"/>
+  <rect x="380" y="488" width="264" height="48" rx="24" fill="#88BEC9"/>
   <rect x="425" y="572" width="174" height="48" rx="24" fill="url(#glass)" opacity="0.82"/>
-  <circle cx="762" cy="270" r="52" fill="#E6B05C"/>
+  <circle cx="762" cy="270" r="52" fill="#E0A33F"/>
   <circle cx="762" cy="270" r="23" fill="#FFF3D9"/>
 </svg>

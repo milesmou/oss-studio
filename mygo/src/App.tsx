@@ -1637,7 +1637,7 @@ export default function App() {
                     onClick={() => void chooseUploadFiles()}
                   >
                     <Upload size={15} />
-                    文件
+                    <span>文件</span>
                   </button>
                   <button
                     className="tool-button"
@@ -1645,7 +1645,7 @@ export default function App() {
                     onClick={() => void chooseUploadFolder()}
                   >
                     <FolderUp size={15} />
-                    目录
+                    <span>目录</span>
                   </button>
                   <button
                     className="tool-button"
@@ -1671,7 +1671,7 @@ export default function App() {
                     }
                   >
                     <FolderPlus size={15} />
-                    创建目录
+                    <span>创建目录</span>
                   </button>
                   <span className="command-separator" />
                   <button
@@ -1680,7 +1680,7 @@ export default function App() {
                     onClick={() => toggleAll(activeBucket, filteredItems)}
                   >
                     <Check size={15} />
-                    全选
+                    <span>全选</span>
                   </button>
                   <button
                     className="tool-button"
@@ -1693,7 +1693,7 @@ export default function App() {
                     }
                   >
                     <Download size={15} />
-                    下载
+                    <span>下载</span>
                   </button>
                   <button
                     className="tool-button"
@@ -1715,7 +1715,7 @@ export default function App() {
                     }}
                   >
                     <Copy size={15} />
-                    复制
+                    <span>复制</span>
                   </button>
                   <button
                     className="tool-button danger"
@@ -1730,7 +1730,7 @@ export default function App() {
                     }}
                   >
                     <Trash2 size={15} />
-                    删除
+                    <span>删除</span>
                   </button>
                 </div>
                 <label className="search-box">

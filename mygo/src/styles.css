@@ -1,63 +1,123 @@
 :root {
-  font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
   font-size: 13px;
   color-scheme: light;
-  --window: #f3f3f8;
-  --surface: #ffffff;
-  --sidebar: #f5f5fb;
-  --header: #f8f8fd;
-  --panel: #efeff8;
-  --border: #dcdce9;
-  --divider: #e8e8f2;
-  --list: #ffffff;
-  --hover: #f3f3fb;
-  --selected: #e6e5ff;
-  --text: #18182a;
-  --muted: #686a84;
-  --teal: #4f46e5;
-  --teal-bright: #6366f1;
-  --amber: #c27d24;
-  --blue: #3b76cc;
-  --purple: #7e4bc4;
-  --coral: #d6495c;
-  --nav: #ededf7;
-  --nav-2: #f5f5fc;
-  --nav-end: #fafaff;
-  --nav-text: #18182a;
-  --nav-muted: #686a84;
-  --nav-border: #d9d9ea;
+  --accent: #08776c;
+  --accent-strong: #075f58;
+  --accent-soft: #dbf2eb;
+  --accent-ink: #085c54;
+  --ink: #162f33;
+  --ink-2: #344e52;
+  --muted: #536d70;
+  --faint: #60797b;
+  --canvas: #eaf0ef;
+  --surface: #fafcfa;
+  --surface-2: #eef4f1;
+  --field: #ffffff;
+  --border: #d2dfda;
+  --border-strong: #b8ccc5;
+  --input-border: #b9cec8;
+  --success: #077555;
+  --warning: #a2620a;
+  --danger: #bb414e;
+  --blue: #2864ad;
+  --purple: #5f6f9e;
+  --sidebar: #f2f7f5;
+  --sidebar-deep: #e4eeeb;
+  --sidebar-divider: #cadbd5;
+  --sidebar-text: #294641;
+  --sidebar-muted: #526d67;
+  --nav-hover: #e8efed;
+  --nav-hover-text: var(--ink-2);
+  --nav-active: #e2e9ea;
+  --nav-selected: #233d43;
+  --nav-marker: #3f7285;
+  --window: var(--canvas);
+  --header: #f7faf8;
+  --panel: var(--surface-2);
+  --divider: #dfe9e5;
+  --list: var(--field);
+  --hover: #edf4f1;
+  --selected: #e2e9ea;
+  --text: var(--ink);
+  --teal: var(--accent);
+  --teal-bright: #0b8a7d;
+  --amber: var(--warning);
+  --coral: var(--danger);
+  --nav: #f0f6f3;
+  --nav-2: #f6faf8;
+  --nav-end: #fbfdfc;
+  --nav-text: var(--sidebar-text);
+  --nav-muted: var(--sidebar-muted);
+  --nav-border: var(--sidebar-divider);
   --on-accent: #ffffff;
-  --shadow: 0 18px 54px rgb(18 18 42 / 18%);
+  --scroll: #b2c7c1;
+  --glow: 14 138 153;
+  --overlay: rgb(10 27 25 / 42%);
+  --toast: #173e3b;
+  --toast-ink: #ffffff;
+  --shadow-sm: 0 2px 5px rgb(22 55 48 / 5%);
+  --shadow: 0 22px 60px rgb(15 36 34 / 22%);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --window: #0f0f15;
-  --surface: #151621;
-  --sidebar: #11121b;
-  --header: #141520;
-  --panel: #1c1e2e;
-  --border: #2d3048;
-  --divider: #222538;
-  --list: #13141e;
-  --hover: #1d2033;
-  --selected: #26284d;
-  --text: #f0f0fa;
-  --muted: #9396b5;
-  --teal: #7c7cff;
-  --teal-bright: #a5a6ff;
-  --amber: #e6b05c;
-  --blue: #73b0f5;
-  --purple: #c084fc;
-  --coral: #f27480;
-  --nav: #0d0d14;
-  --nav-2: #161729;
-  --nav-end: #222146;
-  --nav-text: #f3f3fc;
-  --nav-muted: #9396b5;
-  --nav-border: #2a2c47;
+  --accent: #54aafa;
+  --accent-strong: #79bdff;
+  --accent-soft: #22384f;
+  --accent-ink: #90caff;
+  --ink: #edf2fa;
+  --ink-2: #dce5f2;
+  --muted: #b1bfd2;
+  --faint: #9aabc0;
+  --canvas: #181d24;
+  --surface: #1c232c;
+  --surface-2: #212831;
+  --field: #171d25;
+  --border: #3a4350;
+  --border-strong: #4b5666;
+  --input-border: var(--border-strong);
+  --success: #58d38e;
+  --warning: #ffc173;
+  --danger: #ff928e;
+  --blue: #63b5ff;
+  --purple: #b5a4ff;
+  --sidebar: #181d24;
+  --sidebar-deep: #181d24;
+  --sidebar-divider: #3a4350;
+  --sidebar-text: #edf2fa;
+  --sidebar-muted: #b1bfd2;
+  --nav-hover: rgb(255 255 255 / 5.5%);
+  --nav-hover-text: #ffffff;
+  --nav-active: #22384f;
+  --nav-selected: #edf2fa;
+  --nav-marker: #76a9dd;
+  --window: var(--canvas);
+  --header: #1a212a;
+  --panel: var(--surface-2);
+  --divider: #2e3743;
+  --list: var(--field);
+  --hover: #262f3a;
+  --selected: #22384f;
+  --text: var(--ink);
+  --teal: var(--accent);
+  --teal-bright: #79bdff;
+  --amber: #ffc173;
+  --coral: #ff928e;
+  --nav: #181d24;
+  --nav-2: #1c232b;
+  --nav-end: #222a34;
+  --nav-text: #edf2fa;
+  --nav-muted: #b1bfd2;
+  --nav-border: #34404d;
   --on-accent: #ffffff;
-  --shadow: 0 18px 58px rgb(0 0 0 / 52%);
+  --scroll: #596577;
+  --glow: 65 154 234;
+  --overlay: rgb(5 10 18 / 55%);
+  --toast: var(--surface-2);
+  --toast-ink: var(--ink);
+  --shadow-sm: none;
+  --shadow: 0 22px 60px rgb(0 0 0 / 46%);
 }
 
 * {
@@ -76,6 +136,9 @@ body,
 body {
   background: var(--window);
   color: var(--text);
+  font-synthesis: none;
+  line-height: 1.45;
+  text-rendering: optimizeLegibility;
   user-select: none;
 }
 
@@ -129,13 +192,13 @@ textarea {
 
 ::-webkit-scrollbar-thumb {
   border: 3px solid transparent;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--muted) 32%, transparent);
+  border-radius: 999px;
+  background: var(--scroll);
   background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--muted) 52%, transparent);
+  background: color-mix(in srgb, var(--scroll) 72%, var(--muted));
   background-clip: content-box;
 }
 
@@ -164,8 +227,8 @@ textarea {
 .app-shell {
   height: 100%;
   display: grid;
-  grid-template-rows: max(54px, var(--mygo-titlebar-height, 0px)) minmax(0, 1fr);
-  background: var(--window);
+  grid-template-rows: max(46px, var(--mygo-titlebar-height, 0px)) minmax(0, 1fr);
+  background: var(--canvas);
 }
 
 .topbar {
@@ -179,26 +242,13 @@ textarea {
   padding-left: calc(16px + var(--mygo-titlebar-inset-left, 0px));
   padding-right: calc(16px + var(--mygo-titlebar-inset-right, 0px));
   overflow: hidden;
-  background:
-    radial-gradient(circle at 74% -80%, color-mix(in srgb, var(--teal-bright) 18%, transparent), transparent 47%),
-    linear-gradient(112deg, var(--nav) 0%, var(--nav-2) 68%, var(--nav-end) 100%);
-  border-bottom: 1px solid var(--nav-border);
-  color: var(--nav-text);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
 }
 
 .topbar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.18;
-  background-image: linear-gradient(
-    90deg,
-    transparent 0,
-    transparent calc(100% - 1px),
-    color-mix(in srgb, var(--nav-text) 6%, transparent) calc(100% - 1px)
-  );
-  background-size: 64px 100%;
+  display: none;
 }
 
 .brand {
@@ -210,19 +260,19 @@ textarea {
 }
 
 .brand img {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--teal) 26%, transparent),
-    0 5px 16px rgb(0 0 0 / 18%);
+    0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 3px 10px rgb(15 36 34 / 12%);
 }
 
 .brand span {
-  color: var(--nav-text);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.025em;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
 }
 
 .topbar-actions,
@@ -246,46 +296,48 @@ textarea {
 }
 
 .topbar .settings-button {
-  width: 32px;
+  width: 34px;
   padding: 0;
 }
 
 .topbar .button.ghost {
-  min-height: 32px;
-  color: var(--nav-text);
-  border-color: color-mix(in srgb, var(--nav-text) 10%, transparent);
-  background: color-mix(in srgb, var(--nav-text) 4%, transparent);
+  min-height: 30px;
+  color: var(--ink-2);
+  border-color: var(--border);
+  background: var(--surface);
 }
 
 .topbar .button.ghost:hover {
-  border-color: color-mix(in srgb, var(--teal-bright) 36%, transparent);
-  background: color-mix(in srgb, var(--teal) 14%, transparent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
 }
 
 .topbar .button.ghost:active {
-  background: color-mix(in srgb, var(--teal) 22%, transparent);
+  background: color-mix(in srgb, var(--accent-soft) 75%, var(--accent));
 }
 
 .app-body {
   min-height: 0;
   display: grid;
-  grid-template-columns: 258px minmax(0, 1fr);
+  grid-template-columns: 238px minmax(0, 1fr);
 }
 
 .sidebar {
+  min-width: 0;
   min-height: 0;
   display: grid;
   grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-  padding: 12px;
-  gap: 12px;
-  background:
-    radial-gradient(circle at 18% 8%, color-mix(in srgb, var(--teal) 9%, transparent), transparent 38%),
-    linear-gradient(180deg, var(--sidebar), var(--nav));
-  border-right: 1px solid var(--nav-border);
-  color: var(--nav-text);
+  gap: 10px;
+  padding: 10px 8px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sidebar) 0%, var(--sidebar-deep) 100%);
+  border-right: 1px solid var(--sidebar-divider);
+  color: var(--sidebar-text);
 }
 
 .sidebar-section {
+  min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -298,8 +350,9 @@ textarea {
   justify-content: space-between;
   min-height: 25px;
   padding: 0 3px;
-  color: var(--nav-muted);
-  font-size: 12px;
+  color: var(--sidebar-muted);
+  font-size: 11.5px;
+  font-weight: 500;
   letter-spacing: 0.015em;
 }
 
@@ -310,40 +363,47 @@ textarea {
 }
 
 .sidebar-scroll {
+  width: 100%;
+  min-width: 0;
   min-height: 0;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .bucket-row {
   position: relative;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   padding: 8px 9px;
   margin-bottom: 2px;
-  border-radius: 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
   background: transparent;
-  color: var(--nav-text);
+  color: var(--sidebar-text);
   text-align: left;
-  transition: background 100ms ease;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
 }
 
 .bucket-row:hover {
-  background: color-mix(in srgb, var(--nav-text) 6%, transparent);
+  background: var(--nav-hover);
+  color: var(--nav-hover-text);
 }
 
 .bucket-row:active {
-  background: color-mix(in srgb, var(--teal) 16%, transparent);
+  background: color-mix(in srgb, var(--nav-active) 76%, var(--accent-soft));
 }
 
 .bucket-row.active {
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--teal) 18%, transparent), color-mix(in srgb, var(--teal) 6%, transparent)),
-    color-mix(in srgb, var(--nav-text) 3%, transparent);
-  box-shadow:
-    inset 3px 0 0 var(--teal-bright),
-    0 0 22px color-mix(in srgb, var(--teal) 8%, transparent);
+  border-color: color-mix(in srgb, var(--nav-marker) 14%, transparent);
+  background: var(--nav-active);
+  color: var(--nav-selected);
 }
 
 .bucket-icon {
@@ -353,16 +413,19 @@ textarea {
   height: 28px;
   flex: 0 0 auto;
   border-radius: 8px;
-  color: var(--teal);
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--teal) 16%, transparent),
-    color-mix(in srgb, var(--teal) 6%, transparent)
-  );
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teal) 18%, transparent);
+  color: var(--sidebar-muted);
+  background: color-mix(in srgb, var(--field) 72%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sidebar-divider) 72%, transparent);
+}
+
+.bucket-row.active .bucket-icon {
+  color: var(--sidebar-text);
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
 }
 
 .bucket-copy {
+  flex: 1 1 auto;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -377,13 +440,13 @@ textarea {
 }
 
 .bucket-copy strong {
-  color: var(--nav-text);
+  color: inherit;
   font-size: 12.5px;
   font-weight: 600;
 }
 
 .bucket-copy small {
-  color: var(--nav-muted);
+  color: var(--sidebar-muted);
   font-size: 10.5px;
 }
 
@@ -392,8 +455,8 @@ textarea {
   height: 6px;
   margin-left: auto;
   border-radius: 50%;
-  background: var(--teal-bright);
-  box-shadow: 0 0 9px color-mix(in srgb, var(--teal) 65%, transparent);
+  background: var(--nav-marker);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nav-marker) 11%, transparent);
 }
 
 .sidebar-empty {
@@ -401,42 +464,46 @@ textarea {
   justify-items: center;
   gap: 9px;
   padding: 30px 12px;
-  color: var(--nav-muted);
+  color: var(--sidebar-muted);
   text-align: center;
 }
 
 .bookmark-section {
   padding-top: 9px;
-  border-top: 1px solid var(--nav-border);
+  border-top: 1px solid var(--sidebar-divider);
 }
 
 .bookmark-frame {
+  min-width: 0;
   min-height: 0;
   flex: 1;
   padding: 5px;
-  border: 1px solid var(--nav-border);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--nav-text) 3%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sidebar-divider) 78%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--field) 42%, transparent);
 }
 
 .bookmark-row {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 8px;
-  border-radius: 6px;
+  border-radius: 7px;
   background: transparent;
-  color: var(--nav-text);
+  color: var(--sidebar-text);
   text-align: left;
 }
 
 .bookmark-row:hover {
-  background: color-mix(in srgb, var(--nav-text) 7%, transparent);
+  background: var(--nav-hover);
+  color: var(--nav-hover-text);
 }
 
 .bookmark-row:active {
-  background: color-mix(in srgb, var(--teal) 16%, transparent);
+  background: var(--nav-active);
 }
 
 .bookmark-row svg {
@@ -452,17 +519,18 @@ textarea {
 
 .bookmark-empty {
   padding: 24px 10px;
-  color: var(--nav-muted);
+  color: var(--sidebar-muted);
   font-size: 11.5px;
   text-align: center;
 }
 
 .sidebar .icon-button:hover {
-  background: color-mix(in srgb, var(--nav-text) 8%, transparent);
+  background: var(--nav-hover);
+  color: var(--nav-hover-text);
 }
 
 .sidebar .icon-button:active {
-  background: color-mix(in srgb, var(--teal) 16%, transparent);
+  background: var(--nav-active);
 }
 
 .workspace {
@@ -470,20 +538,18 @@ textarea {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(circle at 96% 0%, color-mix(in srgb, var(--teal) 5%, transparent), transparent 34%),
-    var(--surface);
+  background: var(--canvas);
 }
 
 .tabbar {
-  height: 40px;
+  height: 38px;
   display: flex;
   align-items: flex-end;
   gap: 2px;
   padding: 6px 8px 0;
   overflow-x: auto;
   overflow-y: hidden;
-  background: var(--window);
+  background: var(--canvas);
   border-bottom: 1px solid var(--border);
 }
 
@@ -496,7 +562,6 @@ textarea {
   gap: 7px;
   padding: 0 10px;
   border: 1px solid transparent;
-  border-bottom: 0;
   border-radius: 8px 8px 0 0;
   background: transparent;
   color: var(--muted);
@@ -504,14 +569,15 @@ textarea {
 }
 
 .tab:hover {
-  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  color: var(--ink-2);
 }
 
 .tab.active {
   color: var(--text);
   background: var(--surface);
   border-color: var(--border);
-  box-shadow: inset 0 2px 0 var(--teal);
+  border-bottom-color: var(--surface);
 }
 
 .tab > span:nth-child(2) {
@@ -521,7 +587,7 @@ textarea {
 
 .tab svg {
   flex: 0 0 auto;
-  color: var(--teal);
+  color: var(--accent);
 }
 
 .tab-close {
@@ -548,6 +614,7 @@ textarea {
   flex: 1;
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr);
+  background: var(--canvas);
 }
 
 .navigation-bar,
@@ -555,16 +622,16 @@ textarea {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 7px 9px;
-  background: color-mix(in srgb, var(--surface) 94%, var(--panel));
+  padding: 8px 10px;
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 
 .command-bar {
-  padding-top: 5px;
-  padding-bottom: 5px;
+  padding-top: 6px;
+  padding-bottom: 6px;
   justify-content: space-between;
-  background: var(--panel);
+  background: var(--surface-2);
 }
 
 .path-pill {
@@ -573,13 +640,12 @@ textarea {
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 7px 10px;
+  height: 32px;
+  padding: 0 10px;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--teal) 20%, var(--border));
-  border-radius: 7px;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--teal) 7%, transparent), transparent 34%),
-    var(--surface);
+  border: 1px solid var(--input-border);
+  border-radius: 9px;
+  background: var(--field);
   color: color-mix(in srgb, var(--text) 76%, var(--muted));
   font-size: 11.5px;
   white-space: nowrap;
@@ -588,7 +654,7 @@ textarea {
 
 .path-pill svg {
   flex: 0 0 auto;
-  color: var(--teal);
+  color: var(--accent);
 }
 
 .command-separator {
@@ -600,20 +666,20 @@ textarea {
 
 .search-box {
   width: 220px;
-  height: 30px;
+  height: 32px;
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 0 8px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: var(--surface);
+  padding: 0 9px;
+  border: 1px solid var(--input-border);
+  border-radius: 9px;
+  background: var(--field);
   color: var(--muted);
 }
 
 .search-box:focus-within {
-  border-color: color-mix(in srgb, var(--teal) 55%, var(--border));
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 12%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(var(--glow) / 14%);
 }
 
 .search-box input {
@@ -628,7 +694,7 @@ textarea {
   min-height: 0;
   display: grid;
   grid-template-rows: 38px minmax(0, 1fr);
-  background: var(--list);
+  background: var(--surface);
 }
 
 .table-header,
@@ -641,14 +707,12 @@ textarea {
 .table-header {
   z-index: 2;
   padding-right: 10px;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--panel) 72%, var(--surface)), var(--panel));
+  background: var(--surface-2);
   border-bottom: 1px solid var(--divider);
   color: var(--muted);
   font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.055em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .table-header > div {
@@ -669,15 +733,14 @@ input[type="checkbox"] {
   width: 15px;
   height: 15px;
   margin: 0;
-  accent-color: var(--teal);
+  accent-color: var(--nav-marker);
 }
 
 .table-scroll {
   position: relative;
   min-height: 0;
   overflow: auto;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--list) 88%, var(--surface)), var(--list));
+  background: var(--surface);
 }
 
 .virtual-canvas {
@@ -690,20 +753,18 @@ input[type="checkbox"] {
   top: 0;
   left: 0;
   width: 100%;
-  border-bottom: 1px solid color-mix(in srgb, var(--divider) 84%, transparent);
+  border-bottom: 1px solid var(--divider);
   background: transparent;
   transition: background 70ms ease, box-shadow 70ms ease;
 }
 
 .object-row:hover {
-  background: color-mix(in srgb, var(--hover) 82%, transparent);
+  background: color-mix(in srgb, var(--selected) 56%, var(--surface));
 }
 
 .object-row.checked {
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--teal) 13%, transparent), transparent 48%),
-    var(--selected);
-  box-shadow: inset 3px 0 0 var(--teal);
+  background: var(--selected);
+  box-shadow: inset 3px 0 0 var(--nav-marker);
 }
 
 .object-row > div {
@@ -730,38 +791,33 @@ input[type="checkbox"] {
   width: 25px;
   height: 25px;
   flex: 0 0 auto;
-  border-radius: 7px;
+  border-radius: 6px;
   color: var(--blue);
-  background:
-    linear-gradient(145deg, color-mix(in srgb, var(--blue) 19%, transparent), color-mix(in srgb, var(--blue) 8%, transparent));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 13%, transparent);
+  background: color-mix(in srgb, var(--blue) 11%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 14%, transparent);
 }
 
 .file-icon.folder {
   color: var(--amber);
-  background:
-    linear-gradient(145deg, color-mix(in srgb, var(--amber) 24%, transparent), color-mix(in srgb, var(--amber) 8%, transparent));
+  background: color-mix(in srgb, var(--amber) 12%, var(--surface));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--amber) 16%, transparent);
 }
 
 .file-icon.image {
   color: var(--purple);
-  background:
-    linear-gradient(145deg, color-mix(in srgb, var(--purple) 22%, transparent), color-mix(in srgb, var(--purple) 8%, transparent));
+  background: color-mix(in srgb, var(--purple) 12%, var(--surface));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--purple) 16%, transparent);
 }
 
 .file-icon.text {
   color: var(--teal);
-  background:
-    linear-gradient(145deg, color-mix(in srgb, var(--teal) 20%, transparent), color-mix(in srgb, var(--teal) 7%, transparent));
+  background: color-mix(in srgb, var(--teal) 11%, var(--surface));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teal) 14%, transparent);
 }
 
 .file-icon.archive {
   color: var(--coral);
-  background:
-    linear-gradient(145deg, color-mix(in srgb, var(--coral) 20%, transparent), color-mix(in srgb, var(--coral) 7%, transparent));
+  background: color-mix(in srgb, var(--coral) 11%, var(--surface));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--coral) 14%, transparent);
 }
 
@@ -771,7 +827,13 @@ input[type="checkbox"] {
 
 .row-actions {
   justify-content: flex-end;
+  gap: 4px;
   overflow: visible !important;
+}
+
+.row-actions .mini-button,
+.row-actions .icon-button {
+  flex: 0 0 auto;
 }
 
 .row-more {
@@ -833,8 +895,7 @@ input[type="checkbox"] {
   gap: 16px;
   padding: 0 14px;
   overflow: hidden;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--panel) 88%, var(--surface)), var(--panel));
+  background: var(--surface-2);
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 11.5px;
@@ -876,28 +937,23 @@ input[type="checkbox"] {
 }
 
 .welcome::before {
-  content: "";
-  position: absolute;
-  width: 460px;
-  height: 300px;
-  margin-top: -120px;
-  pointer-events: none;
-  background: radial-gradient(ellipse, color-mix(in srgb, var(--teal) 11%, transparent), transparent 70%);
+  display: none;
 }
 
 .welcome-logo img {
   position: relative;
   width: 104px;
   height: 104px;
-  border-radius: 24px;
+  border-radius: 22px;
   box-shadow:
-    0 20px 48px color-mix(in srgb, var(--teal) 25%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--teal) 18%, transparent);
+    0 14px 36px rgb(15 36 34 / 18%),
+    0 0 0 1px color-mix(in srgb, var(--teal) 14%, transparent);
 }
 
 .welcome h1 {
   margin: 4px 0 0;
-  font-size: 25px;
+  color: var(--ink);
+  font-size: 23px;
 }
 
 .welcome p {
@@ -958,79 +1014,81 @@ input[type="checkbox"] {
 }
 
 .button {
-  min-height: 32px;
+  min-height: 34px;
   padding: 0 14px;
-  border-color: var(--border);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--surface) 97%, var(--panel)), var(--surface));
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 3%, transparent);
+  border-color: var(--border-strong);
+  background: var(--field);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
 .button:hover:not(:disabled) {
-  background: var(--hover);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
 }
 
 .button:active:not(:disabled) {
   background: var(--selected);
+  color: var(--accent-ink);
 }
 
 .button.ghost {
   border-color: transparent;
   background: transparent;
+  color: var(--ink-2);
 }
 
 .button.ghost:hover {
-  border-color: color-mix(in srgb, var(--border) 55%, transparent);
-  background: color-mix(in srgb, var(--surface) 58%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
 }
 
 .button.accent,
 .button.teal {
-  border-color: color-mix(in srgb, var(--teal) 76%, #262270);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--teal-bright) 88%, #ffffff), var(--teal));
+  border-color: var(--accent);
+  background: var(--accent);
   color: var(--on-accent);
   font-weight: 600;
-  box-shadow:
-    0 5px 15px color-mix(in srgb, var(--teal) 20%, transparent),
-    inset 0 1px 0 rgb(255 255 255 / 24%);
+  box-shadow: 0 3px 9px color-mix(in srgb, var(--accent) 17%, transparent);
 }
 
 .button.accent:hover,
 .button.teal:hover {
-  filter: brightness(1.06);
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  color: var(--on-accent);
 }
 
 .button.accent:active,
 .button.teal:active {
-  filter: brightness(0.96);
+  background: var(--accent-strong);
 }
 
 .button.blue {
-  border-color: color-mix(in srgb, var(--blue) 44%, transparent);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--blue) 18%, var(--surface)), color-mix(in srgb, var(--blue) 10%, var(--surface)));
+  border-color: color-mix(in srgb, var(--blue) 32%, var(--border));
+  background: color-mix(in srgb, var(--blue) 9%, var(--surface));
   color: var(--blue);
 }
 
 .button.danger {
-  border-color: color-mix(in srgb, var(--coral) 40%, transparent);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--coral) 14%, var(--surface)), color-mix(in srgb, var(--coral) 8%, var(--surface)));
+  border-color: color-mix(in srgb, var(--coral) 34%, var(--border));
+  background: color-mix(in srgb, var(--coral) 9%, var(--surface));
   color: var(--coral);
 }
 
 .button.danger-solid {
-  border-color: color-mix(in srgb, var(--coral) 50%, transparent);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--coral) 84%, #ffffff), var(--coral));
-  color: #fff7f5;
+  border-color: var(--coral);
+  background: var(--coral);
+  color: var(--on-accent);
   font-weight: 600;
 }
 
 .button.small {
-  min-height: 26px;
-  padding: 0 9px;
+  min-height: 28px;
+  padding: 0 10px;
   font-size: 11.5px;
 }
 
@@ -1041,16 +1099,17 @@ input[type="checkbox"] {
 }
 
 .tool-button {
-  min-height: 31px;
-  padding: 0 9px;
+  min-height: 30px;
+  padding: 0 8px;
   border-color: transparent;
   background: transparent;
-  color: var(--text);
+  color: var(--ink-2);
 }
 
 .tool-button:hover {
-  border-color: color-mix(in srgb, var(--border) 60%, transparent);
-  background: color-mix(in srgb, var(--hover) 72%, transparent);
+  border-color: var(--border);
+  background: var(--hover);
+  color: var(--ink);
 }
 
 .tool-button:active {
@@ -1072,12 +1131,14 @@ input[type="checkbox"] {
 }
 
 .navigation-bar .tool-button {
-  background: var(--surface);
+  background: var(--field);
   border-color: var(--border);
 }
 
 .navigation-bar .tool-button:hover {
-  background: var(--hover);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
 }
 
 .icon-button {
@@ -1109,10 +1170,11 @@ input[type="checkbox"] {
 
 .mini-button {
   min-height: 24px;
-  padding: 0 8px;
+  padding: 0 6px;
   border-width: 1px;
   border-radius: 5px;
   font-size: 11px;
+  white-space: nowrap;
 }
 
 .mini-button.blue {
@@ -1151,9 +1213,7 @@ input[type="checkbox"] {
   display: grid;
   place-items: center;
   padding: 24px;
-  background:
-    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--teal) 10%, transparent), transparent 34%),
-    rgb(8 8 18 / 60%);
+  background: var(--overlay);
   backdrop-filter: blur(3px);
   animation: fade-in 110ms ease-out;
 }
@@ -1165,9 +1225,8 @@ input[type="checkbox"] {
   grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 14px;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--surface) 98%, var(--panel)), var(--surface));
+  border-radius: 16px;
+  background: var(--surface);
   box-shadow: var(--shadow);
   animation: panel-in 140ms ease-out;
 }
@@ -1181,9 +1240,8 @@ input[type="checkbox"] {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 20px;
-  background:
-    linear-gradient(110deg, color-mix(in srgb, var(--panel) 98%, var(--surface)), var(--panel));
+  padding: 14px 18px 14px 20px;
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 
@@ -1213,8 +1271,8 @@ input[type="checkbox"] {
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  padding: 11px 20px;
-  background: color-mix(in srgb, var(--panel) 84%, var(--surface));
+  padding: 11px 18px 11px 20px;
+  background: var(--surface-2);
   border-top: 1px solid var(--border);
 }
 
@@ -1263,23 +1321,29 @@ input[type="checkbox"] {
 .input,
 .select {
   width: 100%;
-  height: 34px;
-  padding: 0 10px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: color-mix(in srgb, var(--surface) 94%, var(--panel));
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--input-border);
+  border-radius: 9px;
+  background: var(--field);
+  color: var(--ink);
   outline: none;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    background 120ms ease;
 }
 
 .input:focus,
 .select:focus {
-  border-color: color-mix(in srgb, var(--teal) 60%, var(--border));
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 12%, transparent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(var(--glow) / 14%);
 }
 
 .input:disabled {
-  background: var(--panel);
-  color: var(--muted);
+  border-color: var(--border);
+  background: var(--surface-2);
+  color: var(--faint);
 }
 
 .endpoint-grid {
@@ -1352,9 +1416,9 @@ input[type="checkbox"] {
 
 .security-note {
   padding: 10px 12px;
-  border: 1px solid color-mix(in srgb, var(--teal) 20%, var(--border));
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--teal) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+  border-radius: 9px;
+  background: var(--accent-soft);
 }
 
 .settings-list {
@@ -1363,8 +1427,9 @@ input[type="checkbox"] {
 
 .section-label {
   margin: 0 0 2px;
-  color: var(--teal);
+  color: var(--accent-ink);
   font-size: 13px;
+  font-weight: 650;
 }
 
 .setting-card {
@@ -1372,12 +1437,11 @@ input[type="checkbox"] {
   align-items: center;
   justify-content: space-between;
   gap: 22px;
-  padding: 12px 14px;
-  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
-  border-radius: 9px;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--list) 96%, var(--surface)), var(--list));
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 2%, transparent);
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--field);
+  box-shadow: var(--shadow-sm);
 }
 
 .setting-card strong {
@@ -1438,8 +1502,9 @@ input[type="checkbox"] {
   min-width: 180px;
   padding: 5px;
   border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--surface);
+  border-radius: 10px;
+  padding: 6px;
+  background: var(--field);
   box-shadow: var(--shadow);
   animation: panel-in 90ms ease-out;
 }
@@ -1448,7 +1513,7 @@ input[type="checkbox"] {
   width: 100%;
   min-height: 30px;
   padding: 0 10px;
-  border-radius: 4px;
+  border-radius: 6px;
   background: transparent;
   text-align: left;
 }
@@ -1480,8 +1545,8 @@ input[type="checkbox"] {
 .transfer-item {
   padding: 12px 13px;
   border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--list);
+  border-radius: 10px;
+  background: var(--field);
 }
 
 .transfer-top {
@@ -1888,18 +1953,19 @@ input[type="checkbox"] {
 
 .toast {
   max-width: 420px;
-  padding: 10px 14px;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--blue);
-  border-radius: 6px;
-  background: var(--surface);
-  box-shadow: 0 7px 24px rgb(0 0 0 / 18%);
+  padding: 10px 15px;
+  border: 1px solid color-mix(in srgb, var(--toast-ink) 10%, transparent);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  background: var(--toast);
+  color: var(--toast-ink);
+  box-shadow: 0 14px 38px rgb(8 24 22 / 24%);
   line-height: 1.5;
   animation: toast-in 160ms ease-out;
 }
 
 .toast.success {
-  border-left-color: var(--teal);
+  border-left-color: var(--success);
 }
 
 .toast.error {
@@ -1915,7 +1981,20 @@ input[type="checkbox"] {
 
 @media (max-width: 1050px) {
   .app-body {
-    grid-template-columns: 228px minmax(0, 1fr);
+    grid-template-columns: 212px minmax(0, 1fr);
+  }
+
+  .command-bar {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+
+  .command-buttons {
+    gap: 3px;
+  }
+
+  .command-separator {
+    margin-inline: 1px;
   }
 
   .table-header,
@@ -1928,7 +2007,26 @@ input[type="checkbox"] {
   }
 
   .search-box {
-    width: 190px;
+    width: 180px;
+  }
+
+  .object-row > .row-actions {
+    padding-inline: 6px;
+  }
+}
+
+@media (max-height: 620px) {
+  .sidebar {
+    gap: 7px;
+    padding-block: 7px;
+  }
+
+  .bucket-row {
+    padding-block: 6px;
+  }
+
+  .tabbar {
+    height: 36px;
   }
 }
 
